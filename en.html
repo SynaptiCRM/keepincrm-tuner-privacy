@@ -24,7 +24,7 @@
 
   <h1>Privacy Policy</h1>
   <p><strong>KeepinCRM Smart UI Styler</strong> (Chrome Extension)</p>
-  <p class="muted">Last updated: June 27, 2026 · extension v4.20.0</p>
+  <p class="muted">Last updated: December 18, 2026 · extension v4.82.0</p>
 
   <h2>1. Data Controller</h2>
   <p>
@@ -101,6 +101,11 @@
         <td>Operational analytics for corporate deployment</td>
       </tr>
       <tr>
+        <td>Data of the open KeepinCRM deal (deal fields, stage, funnel, client and contact name, phone numbers, emails)</td>
+        <td>KeepinCRM API with the manager&rsquo;s own session, only where the &laquo;Slack requests&raquo; widget is enabled for the funnel</td>
+        <td>Filing a request to a JustSchool Slack channel about that deal (service teamleaders.justschool.me)</td>
+      </tr>
+      <tr>
         <td>Card templates and UI settings</td>
         <td>Chrome local storage (<code>storage.sync</code>, <code>storage.local</code>)</td>
         <td>Persisting interface personalization on the device</td>
@@ -120,6 +125,8 @@
     <li><code>https://slack.com</code> &mdash; OAuth2 authorization during Sign in with Slack (the user authenticates directly with Slack; the extension receives only an authorization code)</li>
     <li><code>https://webhooks.justschool.com.ua/webhook/v1/keepintuner</code> (HTTPS) &mdash; OAuth code exchange, heartbeat, telemetry</li>
     <li><code>wss://webhooks.justschool.com.ua/justhook/v1/platform/keepintuner/ws</code> (WSS) &mdash; real-time events such as opening a deal</li>
+    <li><code>https://webhooks.justschool.com.ua/justhook/v1/platform/keepintuner/widget-ticket</code> (HTTPS) &mdash; short-lived signed ticket (Slack user ID, email, name of the signed-in manager) for the deal requests widget</li>
+    <li><code>https://teamleaders.justschool.me/keepin-widget/</code> (HTTPS, JustSchool&rsquo;s own service) &mdash; when a manager opens a KeepinCRM deal in a funnel where the &laquo;Slack requests&raquo; sidebar is enabled, the extension passes that deal&rsquo;s data as returned by the KeepinCRM API to the manager&rsquo;s own session (deal fields, stage, funnel, client and contact name, phone numbers, emails) and the signed ticket to this service in an embedded frame, so the manager can file a request to a JustSchool Slack channel about that deal. Only deals the manager can already see in KeepinCRM are passed; the data is used only to create and track these requests</li>
   </ul>
   <p>
     Data is used solely to provide extension functionality. It is <strong>not sold</strong> to third parties
